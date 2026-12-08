@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-slate-ink: #1f2d35;
+  --color-slate-2: #2b3d47;
+  --color-slate-3: #3a515d;
+  --color-cream: #f4eee4;
+  --color-cream-2: #e9e0d1;
+  --color-wood: #c98a4b;
+  --color-wood-2: #a96c33;
+  --color-sky: #8fb8c9;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--color-cream);
+  color: var(--color-slate-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Veinage bois léger */
+.woodgrain {
+  background-image: repeating-linear-gradient(
+    100deg,
+    rgba(169,108,51,0.06) 0 2px,
+    transparent 2px 22px,
+    rgba(169,108,51,0.04) 22px 23px,
+    transparent 23px 41px
+  );
+}
+
+/* Rangs de tuiles / ardoises */
+.slates {
+  background-image:
+    radial-gradient(circle at 50% 0, transparent 13px, rgba(255,255,255,0.05) 14px, transparent 15px);
+  background-size: 30px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@keyframes fade-in-up { from { opacity: 0; transform: translateY(12px) scale(.97) } to { opacity: 1; transform: none } }
+.fade-in-up { animation: fade-in-up .6s cubic-bezier(.22,1,.36,1) both; }
+@keyframes loop-rise { from { transform: translateY(0); opacity: .7 } to { transform: translateY(-28px); opacity: 0 } }
+.loop-rise { animation: loop-rise 3s ease-out infinite; transform-box: fill-box; }
+@keyframes loop-fall { from { transform: translateY(0) } to { transform: translateY(10px) } }
+.loop-fall { animation: loop-fall 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .loop-rise, .loop-fall, .fade-in-up { animation: none; } }
