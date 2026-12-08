@@ -2,6 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "cimebois",
   "compatibility_date": "2026-12-01",
+  // Construit le site (dossier dist) avant chaque déploiement
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
